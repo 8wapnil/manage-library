@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-100">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Project Report</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Highlight.js for GitHub-like code styling -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        github: {
+                            dark: '#0d1117',
+                            border: '#30363d',
+                            blue: '#58a6ff',
+                            green: '#2ea043',
+                        }
+                    },
+                    boxShadow: {
+                        'page': '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-gray-900 py-10 flex flex-col items-center min-h-screen bg-[#f6f8fa]">
+
+    <!-- Page 1: Cover -->
+    <!-- Page 1: Cover -->
+    <div class="page bg-white relative overflow-hidden text-slate-800 shadow-2xl">
+        <!-- Abstract Tech Background Pattern -->
+        <div class="absolute inset-0 z-0 opacity-[0.03]" style="background-image: linear-gradient(30deg, #475569 12%, transparent 12.5%, transparent 87%, #475569 87.5%, #475569),
+                    linear-gradient(150deg, #475569 12%, transparent 12.5%, transparent 87%, #475569 87.5%, #475569),
+                    linear-gradient(30deg, #475569 12%, transparent 12.5%, transparent 87%, #475569 87.5%, #475569),
+                    linear-gradient(150deg, #475569 12%, transparent 12.5%, transparent 87%, #475569 87.5%, #475569),
+                    linear-gradient(60deg, #47556977 25%, transparent 25.5%, transparent 75%, #47556977 75%, #47556977),
+                    linear-gradient(60deg, #47556977 25%, transparent 25.5%, transparent 75%, #47556977 75%, #47556977);
+                    background-size: 80px 140px; background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;">
+        </div>
+
+        <!-- Sidebar / Accent Line -->
+        <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-b from-blue-600 via-cyan-500 to-indigo-600"></div>
+
+        <div class="relative z-10 flex flex-col h-full p-16">
+
+            <!-- Header Section -->
+            <div class="flex justify-between items-start mb-16">
+                <div class="flex items-center gap-6">
+                    <img src="https://apskolkata.co.in/front/images/logo_large.png" alt="APS Logo"
+                        class="h-24 w-auto object-contain drop-shadow-sm">
+                    <div>
+                        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">Department of
+                            Computer Science</h2>
+                        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">ARMY PUBLIC SCHOOL</h1>
+                        <p class="text-xs text-slate-500 font-medium tracking-widest mt-1">KOLKATA, WEST BENGAL</p>
+                    </div>
+                </div>
+                <!-- Session Badge -->
+                <div class="border-l-2 border-slate-200 pl-4 py-1">
+                    <p class="text-[10px] text-slate-400 font-mono uppercase">Academic Year</p>
+                    <p class="text-xl font-bold text-blue-600 font-mono">2025 - 2026</p>
+                </div>
+            </div>
+
+            <!-- Main Title & Illustration Area -->
+            <div class="flex-grow grid grid-cols-12 gap-8 items-center">
+
+                <!-- Text Content -->
+                <div class="col-span-7">
+                    <div
+                        class="inline-block px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold uppercase tracking-wider mb-6 border border-blue-100">
+                        Senior School Project
+                    </div>
+                    <h1 class="text-6xl font-black text-slate-900 leading-[1.1] mb-6">
+                        Library <br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Management</span>
+                        <br>
+                        System
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed border-l-4 border-blue-200 pl-4 max-w-md">
+                        A comprehensive digital solution for automating library operations, managing inventory, and
+                        streamlining issuing processes.
+                    </p>
+                </div>
+
+                <!-- Visual / Illustration -->
+                <div class="col-span-5 relative">
+                    <!-- Glassmorphic Backing -->
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-2xl transform rotate-3 z-0">
+                    </div>
+
+                    <!-- Main Tech Illustration (Unsplash) -->
+                    <div class="relative z-10 rounded-xl overflow-hidden shadow-2xl border border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Technology Abstract"
+                            class="w-full h-80 object-cover opacity-90 hover:scale-105 transition duration-700 ease-in-out">
+
+                        <!-- Overlay Tech Details -->
+                        <div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm p-4 text-white">
+                            <div class="flex justify-between items-center text-xs font-mono">
+                                <span class="text-cyan-400">● SYSTEM_ONLINE</span>
+                                <span class="opacity-60">v1.0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer: Candidate Details -->
+            <div
+                class="mt-16 bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm flex items-end justify-between">
+
+                <!-- Student Info -->
+                <div class="grid grid-cols-2 gap-x-12 gap-y-6">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Submitted By</p>
+                        <p class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-1"
+                            contenteditable="true">[Your Name]</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Class & Section
+                        </p>
+                        <p class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-1">XII - Science (A)</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Roll Number</p>
+                        <p class="text-xl font-mono text-slate-700 border-b border-slate-200 pb-1"
+                            contenteditable="true">[Roll No]</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Subject Code</p>
+                        <p class="text-xl font-mono text-slate-700 border-b border-slate-200 pb-1">083</p>
+                    </div>
+                </div>
+
+                <!-- Signature Block -->
+                <div class="text-right">
+                    <div class="mb-6">
+                        <p class="text-sm font-bold text-slate-900">Mr. Abir Das</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wide">Project Guide</p>
+                    </div>
+                    <div class="h-12 w-48 border-b-2 border-slate-300 border-dashed mb-2 relative group">
+                        <span
+                            class="absolute bottom-0 right-0 text-[10px] text-slate-300 opacity-0 group-hover:opacity-100 transition">SIGNATURE</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Examiner's Approval</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Page 2: Certificate -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-12 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Certificate</h1>
+        </div>
+
+        <div class="prose prose-lg text-gray-700 leading-relaxed">
+            <p class="mb-6">
+                This is to certify that
+                <span class="font-bold text-blue-600 px-1 border-b border-blue-200" contenteditable="true">[Name]</span>
+                of class
+                <span class="font-bold text-blue-600 px-1 border-b border-blue-200" contenteditable="true">XII
+                    Sc1</span>
+                has successfully completed the project entitled:
+            </p>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 italic text-gray-800 font-medium">
+                "Library Management System"
+            </div>
+            <p>
+                The project report is the result of their sincere efforts and endeavors. It is found worthy of
+                acceptance as a final project report for the subject
+                <span class="font-semibold">Computer Science (083)</span>.
+            </p>
+        </div>
+
+        <div class="mt-40 flex justify-between">
+            <div class="text-center">
+                <div class="w-48 border-t-2 border-gray-800 pt-2 font-bold mb-1">Mr. Abir Das</div>
+                <div class="text-xs text-gray-500 uppercase tracking-widest">(Internal Examiner)</div>
+            </div>
+            <div class="text-center">
+                <div class="w-48 border-t-2 border-gray-800 pt-2 font-bold mb-1">External Examiner</div>
+                <div class="text-xs text-gray-500 uppercase tracking-widest">(Signature)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Acknowledgement -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-12 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Acknowledgement</h1>
+        </div>
+        <div class="prose prose-lg text-gray-700 text-justify">
+            <p class="mb-4">I would like to express my special thanks of gratitude to my teacher <strong
+                    class="text-gray-900">Mr. Abir Das</strong> (PGT Computer Science) as well as our principal <strong
+                    class="text-gray-900">Mrs. Suchitra Bandyopadhyay</strong>.</p>
+            <p class="mb-4">Their guidance gave me the golden opportunity to do this wonderful project on the topic
+                "Library Management System", which also helped me in doing a lot of Research and I came to know about so
+                many new things. I am really thankful to them.</p>
+            <p>Secondly, I would also like to thank my parents and friends who helped me a lot in finalizing this
+                project within the limited time frame.</p>
+        </div>
+    </div>
+
+    <!-- Page 4: Contents -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-10 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Table of Contents</h1>
+        </div>
+        <div>
+            <ul class="space-y-4">
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold mr-3">1</span>
+                        <span class="font-medium text-gray-700 group-hover:text-blue-600 transition">Objective</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">05</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold mr-3">2</span>
+                        <span class="font-medium text-gray-700 group-hover:text-blue-600 transition">Theoretical
+                            Background</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">06</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold mr-3">3</span>
+                        <span class="font-medium text-gray-700 group-hover:text-blue-600 transition">Methodology</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">07</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold mr-3">4</span>
+                        <span class="font-medium text-gray-700 group-hover:text-blue-600 transition">Working
+                            Description</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">08</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-green-100 text-green-600 flex items-center justify-center text-xs font-bold mr-3">5</span>
+                        <span class="font-medium text-gray-700 group-hover:text-green-600 transition">Written
+                            Code</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">09</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold mr-3">6</span>
+                        <span class="font-medium text-gray-700 group-hover:text-purple-600 transition">MySQL
+                            Tables</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">12</span>
+                </li>
+                <li class="flex items-center justify-between group cursor-default">
+                    <span class="flex items-center">
+                        <span
+                            class="w-6 h-6 rounded bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">7</span>
+                        <span class="font-medium text-gray-700 group-hover:text-gray-600 transition">Bibliography</span>
+                    </span>
+                    <span class="h-[1px] bg-gray-200 flex-grow mx-4"></span>
+                    <span class="text-gray-400 font-mono text-sm">13</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Page 5: Objective -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Objective</h1>
+        </div>
+        <div class="text-lg text-gray-700 leading-relaxed">
+            <p class="mb-6">The primary objective of this project is to <span
+                    class="bg-yellow-100 px-1 rounded">computerize the existing manual system</span> of the library. The
+                manual system involves maintaining various registers, which is a tedious and error-prone job.</p>
+            <p class="mb-4">This software "Library Management System" has been developed to help the librarian in
+                managing the library efficiently. The main objectives are:</p>
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 my-6">
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Manage books information efficiently.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Manage members information.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Handle book issuing and returning transactions.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Calculate fines automatically.</span>
+                    </li>
+                </ul>
+            </div>
+            <p>This system reduces the manual work and improves the efficiency and accuracy of library management.</p>
+        </div>
+    </div>
+
+    <!-- Page 6: Theoretical Background -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Theoretical Background</h1>
+        </div>
+        <div class="grid gap-8">
+            <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl border border-blue-100 shadow-sm">
+                <h3 class="text-xl font-bold text-blue-700 flex items-center mb-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                        class="w-8 h-8 mr-3" alt="Python">
+                    Frontend: Python
+                </h3>
+                <p class="text-gray-700">Python is a high-level, interpreted, general-purpose programming language. In
+                    this project, Python is used to create the user interface (CLI based) and handle the program logic.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-br from-orange-50 to-white p-6 rounded-xl border border-orange-100 shadow-sm">
+                <h3 class="text-xl font-bold text-orange-700 flex items-center mb-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                        class="w-8 h-8 mr-3" alt="MySQL">
+                    Backend: MySQL
+                </h3>
+                <p class="text-gray-700">MySQL is an open-source relational database management system (RDBMS). It is
+                    used to store the data of books, members, and transactions in this project.</p>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">MySQL Connector Methods</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-3 rounded border border-gray-200"><code
+                            class="text-pink-600 font-mono font-bold">connect()</code><br><span
+                            class="text-xs text-gray-500">Establishes connection</span></div>
+                    <div class="bg-white p-3 rounded border border-gray-200"><code
+                            class="text-pink-600 font-mono font-bold">cursor()</code><br><span
+                            class="text-xs text-gray-500">Creates cursor object</span></div>
+                    <div class="bg-white p-3 rounded border border-gray-200"><code
+                            class="text-pink-600 font-mono font-bold">execute()</code><br><span
+                            class="text-xs text-gray-500">Runs SQL Query</span></div>
+                    <div class="bg-white p-3 rounded border border-gray-200"><code
+                            class="text-pink-600 font-mono font-bold">fetch()</code><br><span
+                            class="text-xs text-gray-500">Retrieves data</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Methodology -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Methodology</h1>
+        </div>
+        <div>
+            <div class="relative border-l-4 border-gray-200 ml-4 space-y-10">
+                <div class="relative pl-8">
+                    <div
+                        class="absolute -left-3.5 top-1 w-7 h-7 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg">
+                        1</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Requirement Analysis</h3>
+                    <p class="text-gray-600">Understanding the needs of a library and the problems in the manual system.
+                    </p>
+                </div>
+                <div class="relative pl-8">
+                    <div
+                        class="absolute -left-3.5 top-1 w-7 h-7 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg">
+                        2</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">System Design</h3>
+                    <p class="text-gray-600">Designing the application flow and Database Schema (ER Model).</p>
+                </div>
+                <div class="relative pl-8">
+                    <div
+                        class="absolute -left-3.5 top-1 w-7 h-7 bg-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg">
+                        3</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Coding</h3>
+                    <p class="text-gray-600">Writing Python code and constructing MySQL queries.</p>
+                </div>
+                <div class="relative pl-8">
+                    <div
+                        class="absolute -left-3.5 top-1 w-7 h-7 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg">
+                        4</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Testing</h3>
+                    <p class="text-gray-600">Debugging errors and fixing bugs through unit testing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 8: Working Description -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Working Description</h1>
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-blue-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">1. Book Management</h3>
+                <p class="text-sm text-gray-600">Add new books and view list of available books in the library.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">2. Member Management</h3>
+                <p class="text-sm text-gray-600">Register new members and view details of existing members.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 text-green-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">3. Transactions</h3>
+                <p class="text-sm text-gray-600">Issue books, return books, and automatic fine calculation logic.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4 text-yellow-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">4. Search & Reports</h3>
+                <p class="text-sm text-gray-600">Deep search functionality for books and members.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 9: Written Code (Python - Part 1) -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-6 border-b pb-4 flex justify-between items-end">
+            <h1 class="text-3xl font-bold text-gray-900">Source Code <span
+                    class="text-lg text-gray-400 font-normal">(1/2)</span></h1>
+            <span class="text-sm font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">library_system.py</span>
+        </div>
+        <div class="w-full h-full flex flex-col">
+            <pre
+                class="bg-[#f6f8fa] border border-gray-200 rounded-lg text-xs p-4 flex-grow overflow-hidden"><code class="language-python whitespace-pre-wrap break-words" id="python-code-p1">Loading Part 1...</code></pre>
+        </div>
+    </div>
+
+    <!-- Page 10: Written Code (Python - Part 2) -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-6 border-b pb-4 flex justify-between items-end">
+            <h1 class="text-3xl font-bold text-gray-900">Source Code <span
+                    class="text-lg text-gray-400 font-normal">(2/2)</span></h1>
+            <span class="text-sm font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">library_system.py</span>
+        </div>
+        <div class="w-full h-full flex flex-col">
+            <pre
+                class="bg-[#f6f8fa] border border-gray-200 rounded-lg text-xs p-4 flex-grow overflow-hidden"><code class="language-python whitespace-pre-wrap break-words" id="python-code-p2">Loading Part 2...</code></pre>
+        </div>
+    </div>
+
+    <!-- Page 11: Written Code (SQL) -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-6 border-b pb-4 flex justify-between items-end">
+            <h1 class="text-3xl font-bold text-gray-900">Database Schema</h1>
+            <span class="text-sm font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">setup.sql</span>
+        </div>
+        <div class="w-full">
+            <pre
+                class="bg-[#f6f8fa] border border-gray-200 rounded-lg text-sm p-4 overflow-hidden"><code class="language-sql whitespace-pre-wrap break-words" id="sql-code">Loading...</code></pre>
+        </div>
+    </div>
+
+    <!-- Page 11: MySQL Tables -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">MySQL Tables</h1>
+        </div>
+        <div class="space-y-8">
+            <!-- Table 1 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center"><span
+                        class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>Books Table</h3>
+                <div class="overflow-hidden border border-gray-200 rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Field</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Type</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Key</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-900">book_id</td>
+                                <td class="px-6 py-2 text-sm text-pink-600 font-mono">INT</td>
+                                <td class="px-6 py-2 text-sm text-gray-500">PRIMARY</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-900">title</td>
+                                <td class="px-6 py-2 text-sm text-pink-600 font-mono">VARCHAR(100)</td>
+                                <td class="px-6 py-2 text-sm text-gray-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-900">author</td>
+                                <td class="px-6 py-2 text-sm text-pink-600 font-mono">VARCHAR(100)</td>
+                                <td class="px-6 py-2 text-sm text-gray-500"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Table 2 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center"><span
+                        class="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>Members Table</h3>
+                <div class="overflow-hidden border border-gray-200 rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Field</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Type</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Key</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-900">member_id</td>
+                                <td class="px-6 py-2 text-sm text-pink-600 font-mono">INT</td>
+                                <td class="px-6 py-2 text-sm text-gray-500">PRIMARY</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-900">name</td>
+                                <td class="px-6 py-2 text-sm text-pink-600 font-mono">VARCHAR(100)</td>
+                                <td class="px-6 py-2 text-sm text-gray-500"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 12: Bibliography -->
+    <div class="page bg-white p-20">
+        <div class="header-section mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Bibliography</h1>
+        </div>
+        <div class="mt-8">
+            <div class="bg-white border-l-4 border-yellow-400 p-6 shadow-sm rounded-r-lg mb-6">
+                <h3 class="font-bold text-lg mb-2">Books</h3>
+                <p class="text-gray-700">Computer Science with Python for Class XII by <strong>Sumita Arora</strong>.
+                </p>
+            </div>
+            <div class="bg-white border-l-4 border-blue-400 p-6 shadow-sm rounded-r-lg mb-6">
+                <h3 class="font-bold text-lg mb-2">Websites</h3>
+                <ul class="list-disc ml-5 text-blue-600 space-y-1">
+                    <li><a href="#" class="hover:underline">www.python.org</a></li>
+                    <li><a href="#" class="hover:underline">www.mysql.com</a></li>
+                    <li><a href="#" class="hover:underline">www.w3schools.com</a></li>
+                </ul>
+            </div>
+            <div class="bg-white border-l-4 border-green-400 p-6 shadow-sm rounded-r-lg">
+                <h3 class="font-bold text-lg mb-2">Guidance</h3>
+                <p class="text-gray-700">Teachers and Seniors.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

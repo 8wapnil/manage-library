@@ -1,0 +1,72 @@
+/* Custom styles supplementing Tailwind CSS */
+
+/* Ensure A4 dimensions and behavior */
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Print Overrides */
+/* Print Overrides */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: white !important;
+        -webkit-print-color-adjust: exact;
+        /* Chrome/Safari */
+        print-color-adjust: exact;
+        /* Firefox */
+    }
+
+    .page {
+        margin: 0 !important;
+        padding: 0 !important;
+        /* Reset generic padding, let inner/utility classes handle or set specific */
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+        /* Clip any overflow */
+        page-break-after: always;
+        page-break-inside: avoid;
+        border: none !important;
+        box-shadow: none !important;
+        position: relative;
+    }
+
+    /* We need to re-apply strictly controlled padding for print, 
+       or rely on the HTML classes if they fit. 
+       Use a safe padding for print to simulate margins. */
+    .page>div {
+        /* Assuming direct children might need padding if the parent padding is nulled */
+    }
+
+    /* Override utility classes that might cause overflow */
+    .p-20 {
+        padding: 2.5rem !important;
+        /* Reduce p-20 (5rem) to 2.5rem (~1cm) for print to save space */
+    }
+
+    .p-16 {
+        padding: 2rem !important;
+    }
+
+    /* Hide background elements usually not needed or that break layout, 
+       but we want the cover background, so we keep color adjust exact */
+
+    /* Ensure flex containers distribute space well */
+    .min-h-screen {
+        min-height: auto !important;
+    }
+
+    .h-screen {
+        height: auto !important;
+    }
+}
